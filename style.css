@@ -1,0 +1,195 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+
+    background:linear-gradient(
+        -45deg,
+        #1f4037,
+        #4ca1af,
+        #2c3e50,
+        #0f2027
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 20s ease infinite;
+}
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.container{
+    text-align:center;
+}
+
+
+
+.clock{
+    width:340px;
+    height:340px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    background:black;
+
+    border:2px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,0.8),
+        inset 0 0 25px rgba(255,255,255,0.08);
+
+    transition:0.3s;
+}
+
+.clock:hover{
+    transform:scale(1.05);
+}
+
+
+
+.ring{
+    position:absolute;
+
+    width:360px;
+    height:360px;
+
+    border-radius:50%;
+
+    background:conic-gradient(
+        #00eaff 0deg,
+        transparent 0deg
+    );
+
+    z-index:-1;
+
+    filter:blur(6px);
+}
+
+
+
+.center-dot{
+    width:14px;
+    height:14px;
+
+    background:white;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    z-index:10;
+}
+
+
+
+.hand{
+    position:absolute;
+
+    bottom:50%;
+
+    transform-origin:bottom;
+
+    border-radius:10px;
+}
+
+.hour{
+    width:6px;
+    height:80px;
+
+    background:white;
+}
+
+.minute{
+    width:4px;
+    height:110px;
+
+    background:#00eaff;
+}
+
+.second{
+    width:2px;
+    height:130px;
+
+    background:#ff4b5c;
+
+    box-shadow:0 0 10px #ff4b5c;
+}
+
+
+
+.number{
+    position:absolute;
+
+    font-size:20px;
+    font-weight:bold;
+
+    color:white;
+}
+
+
+
+.digital{
+    margin-top:25px;
+
+    font-size:26px;
+
+    letter-spacing:3px;
+
+    font-weight:bold;
+}
+
+
+
+.date{
+    margin-top:6px;
+
+    font-size:16px;
+
+    opacity:0.9;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:500px){
+
+    .clock{
+        width:260px;
+        height:260px;
+    }
+
+    .ring{
+        width:280px;
+        height:280px;
+    }
+
+}
